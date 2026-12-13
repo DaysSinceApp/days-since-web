@@ -1,0 +1,149 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Get Days Since</title>
+  <meta name="description" content="Get Days Since, the quit habit tracker for iOS and Android.">
+  <meta property="og:title" content="Download Days Since">
+  <meta property="og:description" content="Quit Habit Tracker for iOS and Android">
+  <meta property="og:image" content="https://dayssinceapp.com/assets/logo.png">
+  <link rel="icon" href="../assets/logo.png">
+
+  <style>
+    body {
+      margin: 0;
+      min-height: 100vh;
+      min-height: 100svh;
+      display: grid;
+      place-items: center;
+      background: #fafafa;
+      color: #141416;
+      font-family: system-ui, sans-serif;
+      text-align: center;
+    }
+
+    main {
+      width: min(100%, 38rem);
+      padding: 2rem 0;
+    }
+
+    .icon {
+      position: relative;
+      isolation: isolate;
+    }
+
+    .icon::before {
+      content: "";
+      position: absolute;
+      inset: -12px 0;
+      z-index: -1;
+      background: linear-gradient(110deg, #ffae32, #ff627b, #905af7, #3cb9ee, #23c88a);
+      mask: radial-gradient(circle, black 3px, transparent 3.5px) center / 18px 18px,
+            radial-gradient(ellipse, black 20%, transparent 72%);
+      mask-composite: intersect;
+    }
+
+    img {
+      display: block;
+      margin: auto;
+      border-radius: 23%;
+      box-shadow: 0 8px 20px #0002, 0 2px 4px #0001;
+    }
+
+    h1 {
+      margin: 1.5rem 0 0.375rem;
+      font-size: clamp(2.5rem, 8vw, 3.25rem);
+      line-height: 1.1;
+      letter-spacing: -0.05em;
+    }
+
+    p {
+      margin: 0;
+      font-size: 1.25rem;
+      color: #686870;
+    }
+
+    .stores {
+      margin: 2rem 1rem 0;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 0.875rem;
+    }
+
+    a {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.625rem;
+      width: 10.75rem;
+      min-height: 3.5rem;
+      border-radius: 0.75rem;
+      color: white;
+      background: black;
+      text-align: left;
+      text-decoration: none;
+      font-size: 1.375rem;
+      font-weight: 500;
+      line-height: 1.1;
+      letter-spacing: -0.025em;
+    }
+
+    a:hover { background: #262628; }
+    a:focus-visible { outline: 3px solid #467ee8; outline-offset: 4px; }
+
+    small {
+      display: block;
+      font-size: 0.75rem;
+      letter-spacing: normal;
+    }
+
+    @media (prefers-color-scheme: dark) {
+      body { background: #121214; color: white; }
+      p { color: #aaaab2; }
+      img, a { outline: 1px solid #48484c; }
+    }
+  </style>
+</head>
+
+<body>
+  <main>
+    <div class="icon">
+      <img src="../assets/logo.png" alt="" width="96" height="96">
+    </div>
+    <h1>Days Since</h1>
+    <p>Quit Habit Tracker</p>
+
+    <div class="stores">
+      <a id="ios" href="https://apps.apple.com/app/id1445348921">
+        <svg aria-hidden="true" width="30" height="30" viewBox="0 0 24 24" fill="currentColor">
+          <path d="M17.05 12.54c-.03-3.04 2.49-4.52 2.6-4.59a5.6 5.6 0 0 0-4.41-2.38c-1.86-.2-3.66 1.11-4.61 1.11-.96 0-2.42-1.09-4-1.06a5.88 5.88 0 0 0-4.95 3.02c-2.14 3.7-.54 9.14 1.5 12.14 1.03 1.47 2.23 3.11 3.8 3.05 1.54-.06 2.12-.98 3.98-.98 1.84 0 2.39.98 4 .94 1.64-.02 2.68-1.48 3.67-2.97a12.1 12.1 0 0 0 1.68-3.42 5.28 5.28 0 0 1-3.26-4.86ZM14.02 3.6A5.39 5.39 0 0 0 15.26 0a5.5 5.5 0 0 0-3.55 1.71 5.1 5.1 0 0 0-1.28 3.46c1.35.11 2.71-.62 3.59-1.57Z" transform="translate(1 0)"/>
+        </svg>
+        <span><small>Download on the</small> App Store</span>
+      </a>
+      <a id="android" href="https://play.google.com/store/apps/details?id=com.days.since">
+        <svg aria-hidden="true" width="30" height="32" viewBox="0 0 30 32">
+          <path fill="#4285f4" d="M1 1.4A3 3 0 0 0 .4 3.3v25.4q0 1.2.7 2L16 16Z"/>
+          <path fill="#34a853" d="M1 1.4Q2.4-.2 4.7 1l17.8 10.1L16 17Z"/>
+          <path fill="#ea4335" d="M1 30.6q1.4 1.6 3.7.4l17.8-10.1L16 15Z"/>
+          <path fill="#fbbc04" d="M21.4 10.5 27 13.7q3.7 2.3 0 4.6l-5.6 3.2L15.9 16Z"/>
+        </svg>
+        <span><small>GET IT ON</small> Google Play</span>
+      </a>
+    </div>
+  </main>
+
+  <script>
+    const userAgent = navigator.userAgent;
+    // iPadOS can request desktop sites with a Mac user agent.
+    const desktopIPad = navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1;
+
+    if (/Android/i.test(userAgent)) {
+      location.replace(document.getElementById('android').href);
+    } else if (/iPhone|iPad|iPod/i.test(userAgent) || desktopIPad) {
+      location.replace(document.getElementById('ios').href);
+    }
+  </script>
+</body>
+</html>
