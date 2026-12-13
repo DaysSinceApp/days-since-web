@@ -28,22 +28,6 @@
       padding: 2rem 0;
     }
 
-    .icon {
-      position: relative;
-      isolation: isolate;
-    }
-
-    .icon::before {
-      content: "";
-      position: absolute;
-      inset: -12px 0;
-      z-index: -1;
-      background: linear-gradient(110deg, #ffae32, #ff627b, #905af7, #3cb9ee, #23c88a);
-      mask: radial-gradient(circle, black 3px, transparent 3.5px) center / 18px 18px,
-            radial-gradient(ellipse, black 20%, transparent 72%);
-      mask-composite: intersect;
-    }
-
     img {
       display: block;
       margin: auto;
@@ -109,9 +93,7 @@
 
 <body>
   <main>
-    <div class="icon">
-      <img src="../assets/logo.png" alt="" width="96" height="96">
-    </div>
+    <img src="../assets/logo.png" alt="" width="96" height="96">
     <h1>Days Since</h1>
     <p>Quit Habit Tracker</p>
 
